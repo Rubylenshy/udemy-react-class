@@ -1,26 +1,27 @@
-import { NavLink } from "react-router-dom"
-import styles from "./PageNav.module.css";
+import { NavLink } from "react-router-dom";
 import Logo from "./Logo";
+import styles from "./PageNav.module.css";
 
 function PageNav() {
-    const navigations = [
-        {path: "/pricing", label: "Pricing"},
-        {path: "/product", label: "Product"},
-        {path: "/login", label: "Login"}
-    ]
-    return (
-        <nav className={styles.nav}>
-            <Logo />
-            
-            <ul>
-                {navigations.map(nav => (
-                    <li key={nav.path}>
-                        <NavLink to={nav.path} className={nav.path === '/login' ? styles.ctaLink : ''}>{nav.label}</NavLink>
-                    </li>
-                ))}
-            </ul>
-        </nav>
-    )
+  return (
+    <nav className={styles.nav}>
+      <Logo />
+
+      <ul>
+        <li>
+          <NavLink to="/pricing">Pricing</NavLink>
+        </li>
+        <li>
+          <NavLink to="/product">Product</NavLink>
+        </li>
+        <li>
+          <NavLink to="/login" className={styles.ctaLink}>
+            Login
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
 }
 
-export default PageNav
+export default PageNav;
